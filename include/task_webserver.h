@@ -12,6 +12,7 @@
 extern AsyncWebServer server;
 extern AsyncWebSocket ws;
 
+void connnectWSV();
 void Webserver_stop();
 void Webserver_reconnect();
 void Webserver_sendata(String data);
