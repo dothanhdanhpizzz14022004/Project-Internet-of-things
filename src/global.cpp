@@ -1,6 +1,6 @@
 #include "global.h"
-float glob_temperature = 0;
-float glob_humidity = 0;
+float glob_temperature ;
+float glob_humidity ;
 SemaphoreHandle_t xSemaphoreHumidityUpdate = NULL;
 
 String WIFI_SSID;

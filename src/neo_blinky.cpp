@@ -9,17 +9,16 @@ void neo_blinky(void *pvParameters){
     strip.show();
 
     while(1) {
-        // Đợi semaphore (không tốn tài nguyên CPU khi đang đợi)
         if (xSemaphoreTake(xSemaphoreHumidityUpdate, portMAX_DELAY) == pdTRUE) {
             
             if (glob_humidity < 40.0) {
-                strip.setPixelColor(0, strip.Color(255, 255, 0)); // Vàng
+                strip.setPixelColor(0, strip.Color(255, 255, 0)); //Yellow
             } 
             else if (glob_humidity >= 40.0 && glob_humidity <= 70.0) {
-                strip.setPixelColor(0, strip.Color(0, 255, 0));   // Xanh lá
+                strip.setPixelColor(0, strip.Color(0, 255, 0));   //Green
             } 
             else {
-                strip.setPixelColor(0, strip.Color(255, 0, 0));   // Đỏ
+                strip.setPixelColor(0, strip.Color(255, 0, 0));   //Red
             }
             strip.show();
         }
