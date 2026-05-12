@@ -8,6 +8,9 @@
 #define LED1_PIN 48
 #define LED2_PIN 41
 #define BOOT_PIN 0
+
+extern bool led1_state;
+extern bool led2_state;
 //extern WebServer server;
 
 //extern bool isAPMode;

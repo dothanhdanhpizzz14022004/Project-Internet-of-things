@@ -3,9 +3,14 @@
 void startAP()
 {
     WiFi.mode(WIFI_AP);
-    WiFi.softAP(String(SSID_AP), String(PASS_AP));
-    Serial.print("AP IP: ");
-    Serial.println(WiFi.softAPIP());
+    WiFi.softAP("ESP32-IoT-Nhom10", "12345678");   // Đổi tên WiFi nếu muốn
+    
+    Serial.println("=== Access Point Started ===");
+    Serial.print("SSID: ");
+    Serial.println("ESP32-IoT-Nhom10");
+    Serial.print("Password: 12345678");
+    Serial.print("IP Address: ");
+    Serial.println(WiFi.softAPIP());   // Thường là 192.168.4.1
 }
 
 void startSTA()

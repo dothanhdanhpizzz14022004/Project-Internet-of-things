@@ -1,4 +1,5 @@
 #include "task_webserver.h"
+#include "global.h"
 
 AsyncWebServer server(80);
 AsyncWebSocket ws("/ws");
@@ -46,15 +47,61 @@ void connnectWSV()
 {
     ws.onEvent(onEvent);
     server.addHandler(&ws);
-    server.on("/", HTTP_GET, [](AsyncWebServerRequest *request)
-              { request->send(LittleFS, "/index.html", "text/html"); });
-    server.on("/script.js", HTTP_GET, [](AsyncWebServerRequest *request)
-              { request->send(LittleFS, "/script.js", "application/javascript"); });
-    server.on("/styles.css", HTTP_GET, [](AsyncWebServerRequest *request)
-              { request->send(LittleFS, "/styles.css", "text/css"); });
+
+    // Serve static files
+    server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
+        request->send(LittleFS, "/index.html", "text/html");
+    });
+    server.on("/styles.css", HTTP_GET, [](AsyncWebServerRequest *request){
+        request->send(LittleFS, "/styles.css", "text/css");
+    });
+    server.on("/script.js", HTTP_GET, [](AsyncWebServerRequest *request){
+        request->send(LittleFS, "/script.js", "application/javascript");
+    });
+
+    // ================== ĐIỀU KHIỂN 2 THIẾT BỊ ==================
+    // LED1
+    server.on("/led1/on", HTTP_GET, [](AsyncWebServerRequest *request){
+        digitalWrite(LED1_PIN, HIGH);
+        led1_state = true;
+        request->send(200, "text/plain", "LED1 ON");
+    });
+
+    server.on("/led1/off", HTTP_GET, [](AsyncWebServerRequest *request){
+        digitalWrite(LED1_PIN, LOW);
+        led1_state = false;
+        request->send(200, "text/plain", "LED1 OFF");
+    });
+
+    // LED2
+    server.on("/led2/on", HTTP_GET, [](AsyncWebServerRequest *request){
+        digitalWrite(LED2_PIN, HIGH);
+        led2_state = true;
+        request->send(200, "text/plain", "LED2 ON");
+    });
+
+    server.on("/led2/off", HTTP_GET, [](AsyncWebServerRequest *request){
+        digitalWrite(LED2_PIN, LOW);
+        led2_state = false;
+        request->send(200, "text/plain", "LED2 OFF");
+    });
+
+    // Trả về trạng thái JSON
+    server.on("/status", HTTP_GET, [](AsyncWebServerRequest *request){
+        String json = "{";
+        json += "\"led1\":" + String(led1_state ? "true" : "false") + ",";
+        json += "\"led2\":" + String(led2_state ? "true" : "false") + ",";
+        json += "\"temp\":" + String(glob_temperature) + ",";
+        json += "\"humi\":" + String(glob_humidity);
+        json += "}";
+        request->send(200, "application/json", json);
+    });
+
     server.begin();
     ElegantOTA.begin(&server);
     webserver_isrunning = true;
+
+    Serial.println("Web Server started in AP Mode");
 }
 
 void Webserver_stop()
